@@ -3,9 +3,6 @@
 Open `index.html` to play. Same characters, rules, AI, campaign and online play as Force Battles, on an isometric
 battlefield with Star Wars Galactic Battlegrounds sprites (original game plus the mod, used with its creator's permission).
 
-**Keep this folder private.** Don't put it in the public `skybird-droid/forcebattles` repo or on GitHub Pages: anything there
-can be downloaded by anyone, including the mod's sprites. To play with friends, send them a zip of this folder (leave out `tools/`).
-
 ## What is new compared to Force Battles
 - `js/stage.js` draws the battlefield and plays the animations. It only watches the rules in `js/game.js`; it never changes them.
 - `js/sprite-map.js` says which sprite each character uses. Change a look by swapping the sprite name.
