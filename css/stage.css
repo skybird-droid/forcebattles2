@@ -1,0 +1,34 @@
+/* Force Battles 2: isometric battlefield */
+body.in-battle{max-width:none}
+body.in-battle #app{max-width:1720px;margin-inline:auto}
+body.in-battle .row{flex-wrap:nowrap}
+body.in-battle .row>.col:first-child{flex:1 1 auto;min-width:0}
+body.in-battle .row>.col:last-child{flex:0 0 360px;min-width:0}
+.evalwrap{max-width:max(520px,calc((100vh - 170px) * 1.68))}
+body.in-battle .row>.col:first-child>.evalwrap{margin-inline:auto}
+body.in-battle{padding-top:14px}
+body.in-battle>h1{font-size:18px;margin-bottom:10px;padding-bottom:6px}
+.evalwrap>.board{display:block;position:relative;max-width:none;width:100%;margin:0;padding:0;overflow:hidden;border-radius:6px;border:1px solid #2b4860;background:#05080d;box-shadow:0 0 0 1px #000,0 12px 40px #000a;aspect-ratio:936/562;touch-action:manipulation}
+.evalwrap>.board::before{display:none}
+.stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* the original squares stay for keyboards and screen readers, the canvas draws them */
+.evalwrap>.board>.c{position:absolute;opacity:0;pointer-events:none;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);min-height:0;margin:0;padding:0;aspect-ratio:auto}
+/* camera buttons and the corners that slide the view */
+.cam-bar{position:absolute;right:10px;top:10px;z-index:4;display:flex;gap:3px;padding:3px;border-radius:5px;background:#050b13d9;border:1px solid #7fd8ff44}
+.cam-bar button{width:34px;height:32px;min-height:0;margin:0;padding:0;display:grid;place-items:center;background:#0f2133;color:#dcebf8;border:1px solid #24435c;border-radius:3px;font:600 18px/1 system-ui,sans-serif;cursor:pointer}
+.cam-bar button:hover:not(:disabled){background:#1b3a55;color:#fff}.cam-bar button:disabled{opacity:.35;cursor:default}
+.cam-corner{position:absolute;z-index:3;width:84px;height:64px;display:none;color:#ffd25e;opacity:.55;touch-action:none;user-select:none;-webkit-user-select:none}
+.cam-corner.on{display:block}.cam-corner:hover{opacity:1}
+.cam-corner::before{content:'';position:absolute;width:20px;height:20px;border:solid currentColor;border-width:0;filter:drop-shadow(0 0 2px #000)}
+.cam-corner.tl{left:0;top:0;cursor:nw-resize}.cam-corner.tr{right:0;top:0;cursor:ne-resize}.cam-corner.bl{left:0;bottom:0;cursor:sw-resize}.cam-corner.br{right:0;bottom:0;cursor:se-resize}
+.cam-corner.tl::before{left:12px;top:12px;border-width:4px 0 0 4px}.cam-corner.tr::before{right:12px;top:52px;border-width:4px 4px 0 0}.cam-corner.tr{height:100px}
+.cam-corner.bl::before{left:12px;bottom:12px;border-width:0 0 4px 4px}.cam-corner.br::before{right:12px;bottom:12px;border-width:0 4px 4px 0}
+/* online: the host picks the battlefield */
+.map-choice{margin:10px 0 14px}.map-choice h3{margin:0 0 8px;font-size:15px}.map-choice h3 span{font-weight:400;color:#9fb6cb}
+.map-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.map-row button{position:relative;min-height:74px;margin:0;padding:0;border-radius:5px;border:2px solid #24435c;background:#0f2133 center/170% no-repeat;overflow:hidden;color:#fff}
+.map-row button span{position:absolute;inset:auto 0 0;padding:4px 6px;background:#050b13d0;font:600 12px/1.2 system-ui,sans-serif;text-align:left}
+.map-row button.on{border-color:#ffd25e}.map-row button:disabled{opacity:1;cursor:default}.map-row button.rnd{font-size:26px;padding-bottom:18px}
+.fb2-mark{color:var(--gold)}
+@media(max-width:1000px){body.in-battle .row{flex-wrap:wrap}body.in-battle .row>.col:first-child,body.in-battle .row>.col:last-child{flex:1 1 100%}}
+@media(max-width:700px){.evalwrap>.board{margin:0;width:auto;flex:1 1 auto}.cam-bar{right:4px;top:4px}.cam-corner{width:60px}}
