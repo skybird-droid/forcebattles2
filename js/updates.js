@@ -7,6 +7,8 @@ const UPDATES = [
     'Zoom in with the mouse wheel or the + and - buttons, then push the mouse into a corner of the battlefield to slide the view that way.',
     'Your characters now always start at the bottom of the battlefield, whether you play the Light Side or the Dark Side.',
     'Every battle now takes place on a random battlefield. In online matches, the host can choose it instead.',
+    "Fixed: Darth Wyyrlok III's Sith Sorcery Aura and Darth Vader's Intimidation now always show as debuffs on characters next to them, even on those who have already acted this round.",
+    "More debuffs now show on the character they affect: Darth Revan's Conqueror's Aura, Count Dooku's Makashi Precision, the Second Sister's Relentless Pursuit, and the marks left for Jacen Solo and Depa Billaba.",
   ]},
   {date:'Dec 29, 2026', title:'Sound, Music and a New Main Menu', items:[
     'A new main menu in the style of a classic strategy game: click the objects around the room or pick from the list, and watch two random characters duel outside the window.',
