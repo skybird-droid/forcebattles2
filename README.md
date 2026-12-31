@@ -1,5 +1,7 @@
 # Force Battles 2
 
+testing
+
 Open `index.html` to play. Same characters, rules, AI, campaign and online play as Force Battles, on an isometric
 battlefield with Star Wars Galactic Battlegrounds sprites (original game plus the mod, used with its creator's permission).
 
