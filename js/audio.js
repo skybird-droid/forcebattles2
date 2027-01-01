@@ -46,6 +46,7 @@ function sndSay(d, kind, delay){
 // ---- fighting ----
 function sndSwing(kind, v){
   const n = v ? v.d.n : '', r = .92 + Math.random() * .18;
+  if (!kind && v && (v.d.k.includes('blast') || v.d.k.includes('pistol'))) kind = 'bolt';
   if (kind == 'bolt') return sndFx(n == 'Canderous Ordo' ? 8336 : [5327, 8347], .75, r);
   if (kind == 'light') return sndFx(8327, .9);
   if (kind == 'force') return sndFx(sndMod('push').length ? sndMod('push') : 8762, 1, r);

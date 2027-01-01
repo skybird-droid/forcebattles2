@@ -2,6 +2,24 @@
 // To announce a change, add a new entry at the TOP of this list. The newest entry
 // shows on the menu, and players who haven't seen it yet get a "NEW" badge.
 const UPDATES = [
+  {date:'Jan 1, 2027', title:'The Big Balance Update', items:[
+    'Jedi, Galactic Republic, Separatist and Dark Jedi faction bonuses now add a small fixed amount to your totals instead of an extra die: +1 for Jedi and Dark Jedi, +2 for the Republic and Separatists.',
+    "Sith faction bonus: no more constant +1d6 Attack. The surviving Sith gain +1d6 Attack once, the first time one of them falls.",
+    'Imperial, Inquisitorius and Sith Triumvirate faction bonuses now also add +1 to every Attack total.',
+    'Tarre Vizsla: Defense is now 2d6, and holding the Darksaber no longer gives him an extra Defense die.',
+    'Sith Eternal Emperor: Essence Transfer can only take over a character with 5 Health or less.',
+    'Lord Vader (Knightfall): starts with 1 Stormtrooper instead of 2, and No Survivors is now 3d6, or 4d6 against a Jedi.',
+    'Rahm Kota, Kyle Katarn (Battlemaster), Kanan Jarrus and The Stranger: Defense is now 2d6. Mandalore the Ultimate: Defense is now 1d6.',
+    'Ben Skywalker: Attack is now 3d6. Cere Junda: now 11 Health and 3d6 Defense.',
+    'Padawan Obi-Wan, Darth Sidious and Barriss Offee (Fallen): Defense is now 3d6.',
+  ]},
+  {date:'Dec 31, 2026', title:'Troopers and Four New Characters', items:[
+    'New: General Kenobi. He always has Taunt, gets +1d6 Defense for every other Republic ally, and can call in up to 3 Clone Troopers.',
+    'New: Lord Vader (Knightfall). He marches in with 2 Stormtroopers and hits Jedi extra hard with No Survivors.',
+    'New: Commander Luke Skywalker. He shoots from up to 3 spaces away and starts with 2 Rebel Troopers.',
+    'New: Chancellor Palpatine. He starts on the enemy team, where he heals them but switches off their faction bonus, while his Battle Droids fight for you.',
+    'New: troopers. Clone Troopers, Rebel Troopers, Stormtroopers and B1 Battle Droids fight beside their leaders. A side with only troopers left has lost.',
+  ]},
   {date:'Dec 30, 2026', title:'A Camera You Can Move', items:[
     'Turn the camera to see the battlefield from any of its four corners, with the arrow buttons or the Q and E keys. Every battlefield has new scenery on each side.',
     'Zoom in with the mouse wheel or the + and - buttons, then push the mouse into a corner of the battlefield to slide the view that way.',

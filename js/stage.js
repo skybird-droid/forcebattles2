@@ -127,7 +127,7 @@ function stCast(target){
   globalThis.uxRoll = function(a, d, ...r){
     if (stSilent()) return roll0(a, d, ...r);
     stSync(); const key = curAb(); if (key && G.sel === a) castTag = G.round + '|' + a.id + '|' + key;
-    const v = visOf(a), w = visOf(d); if (v && w) push({t:'atk', v, w, key:G.sel === a ? key : null, far:dist(a, d) > 1, dm:r[4]});
+    const v = visOf(a), w = visOf(d); if (v && w) push({t:'atk', v, w, key:G.sel === a ? key : null, far:dist(a, d) > 1 || a.d.k.includes('blast') || a.d.k.includes('pistol'), dm:r[4]});
     roll0(a, d, ...r);
   };
   globalThis.uxFx = function(type, u, n){
@@ -173,7 +173,7 @@ function shotFor(e){
   const k = e.v.u.d.k, key = e.key;
   if (LIGHTNING.has(key)) return 'light'; if (THROWN.has(key)) return 'throw';
   if (k.includes('longreach')) return 'whip';
-  if (key != 'a_dstrike' && (['bryar', 'nite', 'spear'].some(q => k.includes(q)) || key == 'a_repeat' || key == 'a_birds')) return 'bolt';
+  if (key != 'a_dstrike' && (['bryar', 'nite', 'spear', 'blast', 'pistol'].some(q => k.includes(q)) || key == 'a_repeat' || key == 'a_birds')) return 'bolt';
   return 'force';
 }
 function stStart(e){
@@ -275,9 +275,9 @@ function curFrame(v, s, now){
 function unit(c, v, now){
   const X = isoX(v.x, v.y), Y = isoY(v.x, v.y) + v.dy;
   if (v.inT) { v.a = Math.min(1, (now - v.inT) / 350); if (v.a >= 1) v.inT = 0 }
-  if (v.dead) { const t = now - v.dieT, hold = v.ben ? 100 : v.u.d.token ? 0 : 2600, fade = 900; v.a = t < hold ? 1 : Math.max(0, 1 - (t - hold) / fade); if (!v.a) { v.gone = 1; return } }
+  if (v.dead) { const t = now - v.dieT, hold = v.ben ? 100 : v.u.d.troop ? 1100 : v.u.d.token ? 0 : 2600, fade = 900; v.a = t < hold ? 1 : Math.max(0, 1 - (t - hold) / fade); if (!v.a) { v.gone = 1; return } }
   c.globalAlpha = v.a; v.box = null;
-  if (v.d.token && !FBSPR.need(spriteName(v.d))) { floatingSaber(c, v, X, Y, now); c.globalAlpha = 1; return }
+  if (v.d.token && !v.d.troop && !FBSPR.need(spriteName(v.d))) { floatingSaber(c, v, X, Y, now); c.globalAlpha = 1; return }
   const name = spriteName(v.d), s = FBSPR.need(name);
   if (!s) {      // still loading: show the portrait in a circle
     const p = portrait(v.d.img); c.save(); c.beginPath(); c.arc(X, Y - 24, 19, 0, 7); c.fillStyle = '#122033'; c.fill(); c.clip(); if (p) c.drawImage(p, X - 19, Y - 43, 38, 38); c.restore();
@@ -286,8 +286,8 @@ function unit(c, v, now){
   const [an, i] = curFrame(v, s, now), face = seenFace(v.face), flip = face > 4, a0 = flip ? 8 - face : face, fix = (SPRITE_ANGLES[name] || {})[an], ang = fix ? fix[a0] : a0;
   const look = v.hitT && now - v.hitT < 130 ? 'hit' : (v.u.used || v.u.st.stun) && !v.dead && v.anim == 'i' && G.sel !== v.u && !stBusy() ? 'used' : '';
   const f = FBSPR.frame(name, an, ang * s.meta[an][2] + i, shownTeam(v), look, spriteTint(v.d)); if (!f) { c.globalAlpha = 1; return }
-  const lift = v.d.token ? Math.sin(now / 350 + v.id) * 3 : 0;            // Traya's lightsabers hover
-  if (v.d.token) { c.fillStyle = 'rgba(0,0,0,.32)'; c.beginPath(); c.ellipse(X, Y, 12 - lift, 5 - lift * .4, 0, 0, 7); c.fill() }
+  const hov = v.d.token && !v.d.troop, lift = hov ? Math.sin(now / 350 + v.id) * 3 : 0;            // Traya's lightsabers hover
+  if (hov) { c.fillStyle = 'rgba(0,0,0,.32)'; c.beginPath(); c.ellipse(X, Y, 12 - lift, 5 - lift * .4, 0, 0, 7); c.fill() }
   const big = BIG * (SPRITE_SCALE[name] || 1);
   const jx = v.hitT && now - v.hitT < 220 ? Math.sin(now / 18) * 2.5 : 0;
   c.save(); c.translate(Math.round(X + jx), Math.round(Y + lift)); c.scale(flip ? -big : big, big); c.drawImage(f.c, -f.cx, -f.cy); c.restore();

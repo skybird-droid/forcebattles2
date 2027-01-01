@@ -124,7 +124,7 @@ function cpContinue(side){ cpLoad(side); cpSave(); CPV.confirm = 0; cpView(CP ? 
 function cpNew(side = CPS){
   if (cpPeek(side) && CPV.confirm !== side) { CPV.confirm = side; render(); return }
   CPS = side;
-  const L = R.filter(r => r.s == side), s = L[Math.floor(Math.random() * L.length)];
+  const L = R.filter(r => r.s == side && !r.sp), s = L[Math.floor(Math.random() * L.length)];
   CP = {v:1, side, start:s.n, roster:{[s.n]:{xp:0}}, order:[s.n], nodes:cpNewMap(), done:{}, best:{}, beaten:[], won:0, last:null, squad:[]};
   cpSave(); CPV = {view:'intro', node:null, squad:[], confirm:0}; render();
 }
@@ -146,7 +146,7 @@ function cpToggle(k){
 
 // ---- building a battle ----
 function cpWaves(m){
-  const foes = R.filter(r => r.s == cpSide().foe && r.cost < 3).map(r => r.n), pool = CP.beaten.filter(n => foes.includes(n));
+  const foes = R.filter(r => r.s == cpSide().foe && r.cost < 3 && !r.sp).map(r => r.n), pool = CP.beaten.filter(n => foes.includes(n));
   const pick = (L, used) => { L = L.filter(n => !used.includes(n)); return L[Math.floor(Math.random() * L.length)] };
   const pickEcho = used => pick(pool.some(n => !used.includes(n)) ? pool : foes, used);
   if (m.id == 'echo') { const used = []; for (let i = 0; i < 1 + Math.min(2, Math.floor(cpCleared() / 5)); i++) used.push(pickEcho(used)); return [used.map(n => ({n}))] }

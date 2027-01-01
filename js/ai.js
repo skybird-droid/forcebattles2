@@ -22,18 +22,18 @@ function aiStart(){
 
 // ---- estimates ----
 const aiCdf = z => 1 / (1 + Math.exp(-1.702 * z)), aiPdf = z => Math.exp(-z * z / 2) / 2.5066;
-const aiWorth = t => 2 + t.d.a + ((t.d.cost || 1) > 1 ? 3 : 0);
+const aiWorth = t => t.guest ? 0 : t.d.troop ? .5 + t.d.a : 2 + t.d.a + ((t.d.cost || 1) > 1 ? 3 : 0);
 // n Attack dice against t: expected damage (capped at its Health), chance to deal any, chance to defeat it
 function aiHit(u, t, n){
   if (t.st.orb) return {ed:0, hit:0, kill:0};
-  const dd = dDice(t, u), m = 3.5 * (n - dd) + dsB(u) - dsB(t), sd = Math.sqrt(2.92 * (n + dd)) || 1, z = m / sd;
+  const dd = dDice(t, u), m = 3.5 * (n - dd) + dsB(u) - dsB(t) + fbA(u, t) - fbD(t, u), sd = Math.sqrt(2.92 * (n + dd)) || 1, z = m / sd;
   if (trayaSafe(t)) return {ed:0, hit:0, kill:0};
   const H = t.hp + bkOf(t);
   return {ed:Math.min(H, Math.max(0, sd * aiPdf(z) + m * aiCdf(z))), hit:1 - aiCdf((.5 - m) / sd), kill:1 - aiCdf((H - .5 - m) / sd)};
 }
 function aiAtkScore(u, t, n, desc){
   if (t.team == u.team) return -aiHit(u, t, n).ed * 2;
-  const h = aiHit(u, t, n);
+  const h = aiHit(u, t, n); if (t.guest) return h.ed * .15;   // the Chancellor is worth more to us alive
   return h.ed + h.kill * aiWorth(t) + (/Stun/.test(desc || '') && !t.st.stun ? h.hit * 2 : 0);
 }
 // rough worth of support Epics that deal no damage themselves (before the save-your-Epic penalty)
@@ -51,6 +51,9 @@ const AI_EPV = {
   a_militia: u => 1 + al(u).filter(v => dist(u, v) <= 2 && !v.used && !v.st.stun).length * 1.6,
   a_rally: u => al(u).filter(v => isMando(v) && dist(u, v) <= 2 && !v.used && !v.st.stun).length * 1.8,   // allies who can still use the +1d6
 
+  a_212: u => 3.2,
+  a_calm: u => live(u.team).reduce((x, v) => x + (v.hp < v.d.h ? 1 : 0), 0),
+  a_nosurv: (u, t) => aiAtkScore(u, t, aDice(u, t) + (has(t, 'Jedi') ? 1 : 0), '') + .5,
   e_oneforce: u => live(u.team).reduce((x, v) => x + (v === u ? 0 : v.st.stun ? 2.5 : v.used ? 0 : 1.2), 0),
 };
 // best value and target of one Action/Epic ability, or null
@@ -104,6 +107,7 @@ function aiBest(u){
 function aiPos(u){
   const E = en(u); if (!E.length) return 0;
   const near = Math.min(...E.map(v => dist(u, v))), adjN = E.filter(v => dist(u, v) <= 1).length;
+  if (u.guest) return .3 * near;   // nothing to gain from walking up to the enemy
   return -.3 * near - (u.hp <= u.d.h * .35 ? .8 * adjN : 0) + (G.dsAt && isMando(u) && u.x == G.dsAt[0] && u.y == G.dsAt[1] ? 6 : 0);   // go and claim a dropped Darksaber
 }
 // try every square u can reach and keep the best spot and action
@@ -209,7 +213,7 @@ const EVAL_W = {hp:2.6, off:1.5, move:.13};
 let EVAL_LAST = 50, EVAL_G = null;
 const evalOn = () => !!G && !NET && (LOBBY.mode == 'local' || LOBBY.mode == 'ai');
 function evalPow(t){
-  const U = live(t), E = live(1 - t).filter(e => !trayaSafe(e));
+  const U = live(t).filter(u => !u.guest), E = live(1 - t).filter(e => !trayaSafe(e) && !e.guest);
   let hp = 0, off = 0;
   U.forEach(u => {
     hp += Math.max(0, u.hp) + bkOf(u);

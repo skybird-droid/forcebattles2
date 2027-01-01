@@ -5,7 +5,7 @@
 // Fun-mode battles run with LOBBY.mode = 'fun', which the AI treats like VS Computer (see aiOn in js/ai.js).
 // Team 0 is always the Light Side and starts in the bottom rows; team 1 is the Dark Side, top rows.
 let FUN = null;   // {mode:'16'|'rr', pool:[[Light roster indices still to enter], [Dark ones]]} while a fun battle runs
-const FUN_BAN = ['Darth Traya'];   // her floating lightsabers need free squares around her
+const FUN_BAN = ['Darth Traya', 'Chancellor Palpatine'];   // her floating lightsabers need free squares around her, and he has no enemy squad to infiltrate
 const funPool = f => shuf(R.map((r, i) => i).filter(i => !FUN_BAN.includes(R[i].n) && (!f || f(R[i]))));
 const funTeam = r => r.s == 'D' ? 1 : 0;
 
@@ -15,7 +15,7 @@ function funStart(mode, me){
   if (AI && AI.timer) clearTimeout(AI.timer);
   prng = Math.random; AI_ME = me;
   if (mode == '16') {
-    P = [funPool(r => r.s == 'L' && r.t.includes('Jedi')).slice(0, 16), funPool(r => r.s == 'D' && r.t.includes('Sith')).slice(0, 16)];
+    P = [funPool(r => r.s == 'L' && !r.sp && r.t.includes('Jedi')).slice(0, 16), funPool(r => r.s == 'D' && !r.sp && r.t.includes('Sith')).slice(0, 16)];
     FUN = {mode};
   } else {
     P = [[funPool(r => r.s == 'L')[0]], [funPool(r => r.s == 'D')[0]]];
@@ -45,6 +45,7 @@ function funRound(){
   const c = funCell(t); if (!c) return;
   const i = FUN.pool[t].pop(), d = R[i];
   G.u.push({d, team:t, x:c[0], y:c[1], home:[c[0], c[1]], hp:d.h, st:{}, used:0, ep:0, id:Math.max(...G.u.map(v => v.id)) + 1});
+  spawnTroops(G.u[G.u.length - 1]);
   P[t].push(i);
   log(`📣 Royal Rumble: ${d.n} enters for the ${t ? 'Dark' : 'Light'} Side!`);
 }
@@ -55,7 +56,7 @@ function funScreen(){
     <section class="menu-grid fun-grid">
       <div class="menu-panel online-panel">
         <div class="panel-icon">16</div><div class="panel-eyebrow">ALL-OUT WAR</div>
-        <h3>16v16</h3><p>Every starting square is filled: 16 random Jedi against 16 random Sith. Darth Traya sits this one out.</p>
+        <h3>16v16</h3><p>Every starting square is filled: 16 random Jedi against 16 random Sith. Darth Traya and the characters who bring troopers sit this one out.</p>
         ${pick('16')}
       </div>
       <div class="menu-panel local-panel">

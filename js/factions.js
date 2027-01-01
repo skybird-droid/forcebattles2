@@ -6,28 +6,28 @@
 const FTIER = {origin:0, broad:1, main:2, sub:3};
 const FACTIONS = [
   // Sub-Factions (checked first)
-  {n:'Inquisitorius', tier:'sub', icon:'inquisitor', key:'inq', bonus:'Hunting Pack', desc:'All allies gain +1d6 Attack against targets that are Stunned or holding Taunt.'},
+  {n:'Inquisitorius', tier:'sub', icon:'inquisitor', key:'inq', bonus:'Hunting Pack', desc:'All allies add +1 to their Attack totals, and gain +1d6 Attack against targets that are Stunned or holding Taunt.'},
   {n:'Imperial Remnant', tier:'sub', icon:'empire', key:'remnant', bonus:'Desperate Salvage', desc:'When an ally is reduced to 0 Health, all surviving allies immediately recover 2 Health and gain +1d6 Defense for the rest of the round.'},
-  {n:'Sith Triumvirate', tier:'sub', icon:'sith', key:'triv', bonus:'Triumvirate Drain', desc:'Whenever an enemy takes damage from one of your Actions or Epic Actions, all allies recover 1 Health.'},
+  {n:'Sith Triumvirate', tier:'sub', icon:'sith', key:'triv', bonus:'Triumvirate Drain', desc:'All allies add +1 to their Attack totals. Whenever an enemy takes damage from one of your Actions or Epic Actions, all allies recover 1 Health.'},
   {n:'Spectres', tier:'sub', icon:'spectre.webp', key:'spec', bonus:'Ghost Crew Cell', desc:'Whenever an ally Attacks an enemy that is already engaged with another ally, they gain +1d6 Attack and ignore enemy Taunt effects.'},
   {n:'Knights of Ren', tier:'sub', icon:'knightsofren.webp', key:'kor', bonus:'Marauders of the Shadow', desc:'Whenever an ally reduces an enemy to 0 Health, or damages an enemy that is Stunned or holding Taunt, all allies reduce their Action cooldowns by 1 round and gain +1d6 Attack until the end of the round.'},
   // Main Factions
-  {n:'Galactic Republic', tier:'main', icon:'galacticrepublic', key:'gr', bonus:'Disciplined Defense', desc:'All allies gain +1d6 Defense while engaged with an enemy.'},
-  {n:'Imperial', tier:'main', icon:'empire', key:'imp', bonus:'Tactical Supremacy', desc:'All Action cooldowns are reduced by 1 round (to a minimum of 1 round).'},
+  {n:'Galactic Republic', tier:'main', icon:'galacticrepublic', key:'gr', bonus:'Disciplined Defense', desc:'All allies add +2 to their Defense totals while engaged with an enemy.'},
+  {n:'Imperial', tier:'main', icon:'empire', key:'imp', bonus:'Tactical Supremacy', desc:'All allies add +1 to their Attack totals. All Action cooldowns are reduced by 1 round (to a minimum of 1 round).'},
   {n:'New Republic', tier:'main', icon:'newrepublic', key:'nr', bonus:'Reconstruction Focus', desc:'At the start of each round, the ally with the lowest current Health recovers 2 Health and loses all negative status effects (including Stun).'},
   {n:'Old Republic', tier:'main', icon:'oldrepublic', key:'or', bonus:'Legacy of the Force', desc:'All allies roll an additional +1d6 on all Attack and Defense rolls during the first round of the match.'},
   {n:'Rebel Alliance', tier:'main', icon:'rebel', key:'rebel', bonus:'Hit and Run', desc:'Once per round, after an ally makes an Attack against an adjacent (engaged) enemy, they may immediately move 1 space, ignoring engagement.'},
   {n:'Resistance', tier:'main', icon:'rebel', key:'res', bonus:'Spark of Hope', desc:'Whenever an ally is reduced to 4 Health or below, they gain +1d6 Attack and +1d6 Defense for the rest of the match.'},
-  {n:'Separatist', tier:'main', icon:'separatist', key:'sep', bonus:'Overwhelming Numbers', desc:'All allies add +1d6 Attack when attacking an enemy that is already engaged with at least one other ally.'},
+  {n:'Separatist', tier:'main', icon:'separatist', key:'sep', bonus:'Overwhelming Numbers', desc:'All allies add +2 to their Attack totals when attacking an enemy that is already engaged with at least one other ally.'},
   {n:'First Order', tier:'main', icon:'firstorder', key:'fo', bonus:'Aggressive Order', desc:'All allies gain +1d6 Attack on their first Attack each round.'},
   {n:'One Sith', tier:'main', icon:'onesith', key:'onesith', bonus:'Absolute Command', desc:'Whenever an ally deals 3 or more damage in a single attack, all other allies gain +1d6 Attack on their next attack that round.'},
   {n:'Sith Empire', tier:'main', icon:'sithempire', key:'sithemp', bonus:'Dark Dominion', desc:'Whenever an enemy takes damage from your attack, that enemy rolls -1d6 Defense against the next attack made against them that round.'},
   {n:'Mandalorian', tier:'main', icon:'mandalorian.webp', key:'mando', bonus:'This Is the Way', desc:'The Darksaber always starts in your squad (if both squads are Mandalorian, it goes to a random one). Allies get +1d6 Attack against an enemy who holds it.'},
   {n:'Mercenary', tier:'main', icon:'merc', key:'merc', bonus:'Cutthroat Contracts', desc:'At the start of the match, the enemy with the most Health is marked. All allies gain +1d6 Attack against the marked target until it is defeated.'},
   // Broad Factions
-  {n:'Jedi', tier:'broad', icon:'jedi', key:'jedi', bonus:'Harmonious Will', desc:'All allies add +1d6 Defense. In addition, all allies are immune to enemy Taunt effects.'},
-  {n:'Sith', tier:'broad', icon:'sith', key:'sith', bonus:'Dark Side Rage', desc:'All allies add +1d6 Attack. Whenever a Sith ally is defeated, all surviving Sith allies gain an additional +1d6 Attack for the rest of the match.'},
-  {n:'Dark Jedi', tier:'broad', icon:'darkjedi', key:'dj', bonus:'Unpredictable Power', desc:'At the start of each round, choose +1d6 Attack or +1d6 Defense for all allies until the end of that round.'},
+  {n:'Jedi', tier:'broad', icon:'jedi', key:'jedi', bonus:'Harmonious Will', desc:'All allies add +1 to their Defense totals. In addition, all allies are immune to enemy Taunt effects.'},
+  {n:'Sith', tier:'broad', icon:'sith', key:'sith', bonus:'Dark Side Rage', desc:'The first time a Sith ally is defeated, all surviving Sith allies gain +1d6 Attack for the rest of the match.'},
+  {n:'Dark Jedi', tier:'broad', icon:'darkjedi', key:'dj', bonus:'Unpredictable Power', desc:'At the start of each round, choose Attack or Defense: all allies add +1 to those totals until the end of that round.'},
   // Origins (checked last)
   {n:'Clone', tier:'origin', icon:'clone', key:'clone', bonus:'Batch Respawn', desc:'The first time a Clone ally is defeated, they respawn at their starting space with 4 Health at the start of the next round.'},
   {n:'Night', tier:'origin', icon:'nightsisters', key:'night', bonus:"Sisters' Respite", desc:'Whenever an ally uses an Action, they deal 1 unblockable damage to every adjacent enemy and recover 1 Health.'},
@@ -44,7 +44,8 @@ const fbShared = ds => ds.length ? FB_ORDER.find(f => ds.every(d => d.t.includes
 const squadBonus = ds => ds.reduce((s, d) => s + (d.cost || 1), 0) == SQUAD_SIZE ? fbShared(ds) : null;
 
 // in battle: G.fb[team] is that side's bonus (campaign battles have none)
-const fbk = t => typeof G != 'undefined' && G && G.fb && G.fb[t] ? G.fb[t].key : '';
+const moleIn = t => !!G.mole && G.u.some(u => u.guest && !u.dead && u.team == t);   // Chancellor Palpatine sits with this side: no faction bonus
+const fbk = t => typeof G != 'undefined' && G && G.fb && G.fb[t] && !moleIn(t) ? G.fb[t].key : '';
 const fbU = (u, key) => fbk(u.team) == key && !(u.st && (u.st.sever || u.st.nopas));   // a unit's faction passive (Sever Force turns it off)
 
 // ---- display ----
@@ -64,3 +65,12 @@ function fbPreview(idx){
 
 // ---- Darth Traya's Floating Lightsaber token (not a pickable character) ----
 const LSABER = {n:'Floating Lightsaber', s:'D', t:[], h:2, a:2, d:1, mv:2, k:[], x:'', abs:[], img:'images/portraits/traya_lightsaber.png', token:1, cost:0};
+
+// ---- trooper tokens: a character with sp:[name, how many] starts with them. They have no abilities, don't count as
+// characters (a side with only troopers left has lost) and never trigger abilities that feed on a defeated character. ----
+const TROOPS = Object.fromEntries([
+  {n:'B1 Battle Droid', s:'D', t:['Separatist'], h:2, a:1, d:1, img:'B1 Battle Droid.png'},
+  {n:'Stormtrooper', s:'D', t:['Imperial'], h:3, a:2, d:2, img:'Stormtrooper.png'},
+  {n:'Rebel Trooper', s:'L', t:['Rebel Alliance'], h:3, a:3, d:1, img:'rebeltrooper.png'},
+  {n:'Clone Trooper', s:'L', t:['Galactic Republic'], h:4, a:2, d:2, img:'clonetrooper.png'},
+].map(d => [d.n, {...d, img:'images/portraits/' + d.img, k:['blast'], x:'Passive Blaster: can Attack enemies up to 2 spaces away.', abs:[], token:1, troop:1, cost:0}]));

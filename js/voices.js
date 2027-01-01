@@ -70,6 +70,8 @@ const VOICE_SETS = [[[9437,9438,9439,9440,9441,9999,10000],[9431,9432,9433,9434,
 [[15784,15785,15786,15787,15788,15789],[15778,15779,15780,15781,15782],[15783]],
 [[18383,18384,18393,18394,18395,18396],[],[]],
 [[15860,15861,15862,15863,15864,15865],[15847,15848,15849,15850,15851,15852,15853,15854,15855,15856,15857,15858],[15859]],
+[[7311,7312,7316,7317,7318,7319,7320],[7300,7301,7302,7303,7304,7305,7306,7308],[7310]],
+[[7374,7375,7377,7378,7379,7381,7382],[7364,7365,7366,7367,7368,7370,7372],[7373]],
 [[91000,91001,91002,91003],[91004,91005,91006,91007,91008,91009,91010],[91011]],
 [[91012,91013,91014,91015],[91016,91017,91018,91019,91020,91021,91022],[91011]],
 [[91023,91024,91025],[91026,91027,91028,91029,91030,91031,91032,91033,91034],[91035]],
@@ -108,48 +110,55 @@ const VOICE_SETS = [[[9437,9438,9439,9440,9441,9999,10000],[9431,9432,9433,9434,
 [[91364,91365,91366,91367],[91368,91369,91370,91371,91372],[91373]],
 [[91374,91375,91376],[91377,91378,91379,91380,91381,91382],[91383]],
 [[91384,91385,91386,91387],[91388,91389,91390,91391],[91392]],
-[[91393,91394,91395],[91396,91397,91395,91394],[91398]]];
+[[91393,91394,91395],[91396,91397,91395,91394],[91398]],
+[[91399,91400,91401,91402],[91403,91404,91405,91406,91407],[91408]],
+[[91409,91410,91411,91412],[91413,91414,91415,91416,91417],[91418]],
+[[91419,91420,91421,91422],[91422,91423],[91424]],
+[[91425,91426,91427,91428],[91429,91425,91428],[91430]],
+[[91431,91432,91433],[91434,91435,91436,91437],[91438,91439]],
+[[91440,91441,91442],[91443,91444,91445],[91446,91447]],
+[[91448,91449,91450,91451],[91452,91453,91454,91455,91456],[91457,91458]]];
 const VOICE_FOR = {
-  "Ahsoka Tano (Fulcrum)": [106],   // Jedi Academy mod
+  "Ahsoka Tano (Fulcrum)": [108],   // Jedi Academy mod
   "Ahsoka Tano (Padawan)": [0, 1],   // XDEPA / AHSOKA
   "Anakin Skywalker (Hero with No Fear)": [2, 3],   // XANAA / S-RP-ANAKINE3
   "Asajj Ventress": [4, 5],   // WNARE / ASAJJ
-  "Barriss Offee (Fallen)": [107],   // Jedi Academy mod
-  "Bastila Shan": [69],   // KOTOR
-  "Bastila Shan (Fallen)": [70],   // KOTOR
-  "Baylan Skoll": [83],   // Jedi Academy mod
+  "Barriss Offee (Fallen)": [109],   // Jedi Academy mod
+  "Bastila Shan": [71],   // KOTOR
+  "Bastila Shan (Fallen)": [72],   // KOTOR
+  "Baylan Skoll": [85],   // Jedi Academy mod
   "Ben Skywalker": [10],   // JPADJ
-  "Bo-Katan Kryze": [104],   // Jedi Academy mod
-  "Cade Skywalker": [90],   // Jedi Academy mod
+  "Bo-Katan Kryze": [106],   // Jedi Academy mod
+  "Cade Skywalker": [92],   // Jedi Academy mod
   "Cal Kestis": [10, 13],   // JPADJ / RP_CALKESTIS
-  "Canderous Ordo": [71],   // KOTOR
+  "Canderous Ordo": [73],   // KOTOR
   "Cay Qel-Droma": [12],   // JKNTJ
   "Cere Junda": [0, 16],   // XDEPA / RP-JEDIMSTRF
   "Count Dooku": [17],   // GRULC
-  "Darth Bane": [92],   // Jedi Academy mod
+  "Darth Bane": [94],   // Jedi Academy mod
   "Darth Caedus": [18, 20],   // JKNTS / IR_DARHCAEDUS
-  "Darth Krayt": [86],   // Jedi Academy mod
-  "Darth Malak": [78],   // KOTOR
-  "Darth Malgus": [81],   // Jedi Academy mod
+  "Darth Krayt": [88],   // Jedi Academy mod
+  "Darth Malak": [80],   // KOTOR
+  "Darth Malgus": [83],   // Jedi Academy mod
   "Darth Maul": [21],   // WMAUF
-  "Darth Nihilus": [77],   // KOTOR
+  "Darth Nihilus": [79],   // KOTOR
   "Darth Nihl": [18],   // JKNTS
-  "Darth Revan": [79],   // KOTOR
+  "Darth Revan": [81],   // KOTOR
   "Darth Sidious (The Phantom Menace)": [23],   // WSIDF
-  "Darth Sion": [76],   // KOTOR
+  "Darth Sion": [78],   // KOTOR
   "Darth Stryfe": [18],   // JKNTS
-  "Darth Talon": [88],   // Jedi Academy mod
-  "Darth Traya": [75],   // KOTOR
+  "Darth Talon": [90],   // Jedi Academy mod
+  "Darth Traya": [77],   // KOTOR
   "Darth Vader": [26],   // WVADE
-  "Darth Wyyrlok III": [87],   // Jedi Academy mod
+  "Darth Wyyrlok III": [89],   // Jedi Academy mod
   "Depa Billaba": [0],   // XDEPA
   "Dorsk 81": [10],   // JPADJ
   "Dorsk 82": [10],   // JPADJ
-  "Eighth Brother": [99],   // Jedi Academy mod
+  "Eighth Brother": [101],   // Jedi Academy mod
   "Emperor Palpatine": [28],   // WEPAE
-  "Exar Kun": [93],   // Jedi Academy mod
+  "Exar Kun": [95],   // Jedi Academy mod
   "Ezra Bridger": [10, 29],   // JPADJ / RA_EZRA
-  "Fifth Brother": [98],   // Jedi Academy mod
+  "Fifth Brother": [100],   // Jedi Academy mod
   "Galen Marek (Starkiller)": [18, 30],   // JKNTS / GE_STARKILLER
   "General Grievous (Jedi Hunter)": [22, 31],   // ALIENFORCEUSER / GRVS
   "Grand Inquisitor": [9, 32],   // JMSTS / GRANDINQ
@@ -158,17 +167,17 @@ const VOICE_FOR = {
   "Hermit Yoda": [34],   // WYODR
   "Jacen Solo": [12, 35],   // JKNTJ / NR_JACENSOLO
   "Jaina Solo (Sword of the Jedi)": [0, 36],   // XDEPA / NR_JAINASOLO
-  "Jedi Knight Revan": [79],   // KOTOR
+  "Jedi Knight Revan": [81],   // KOTOR
   "Jedi Master Luke": [33, 38],   // XMLKR / LU3
   "Jek-14": [39],   // TRECA
-  "Jolee Bindo": [72],   // KOTOR
+  "Jolee Bindo": [74],   // KOTOR
   "Joruus C'baoth": [9, 40],   // JMSTS / CBAOTH
-  "Juhani": [73],   // KOTOR
+  "Juhani": [75],   // KOTOR
   "Kanan Jarrus": [12, 41],   // JKNTJ / RA_KANAN-LS
   "Ki-Adi-Mundi": [42],   // XKIAA
   "Kit Fisto": [22, 43],   // ALIENFORCEUSER / WFISTO
   "Kyle Katarn": [12, 44],   // JKNTJ / WKYLE
-  "Kyle Katarn (Battlemaster)": [95],   // Jedi Academy mod
+  "Kyle Katarn (Battlemaster)": [97],   // Jedi Academy mod
   "Kylo Ren": [18, 45],   // JKNTS / KYLO
   "Kyp Durron": [12],   // JKNTJ
   "Leia Organa (Jedi Training)": [46],   // WLEIR
@@ -177,12 +186,12 @@ const VOICE_FOR = {
   "Lumiya (Dark Lady of the Sith)": [4, 48],   // WNARE / SILRI
   "Luuke Skywalker": [49],   // WLUKR
   "Mace Windu": [50],   // GRULA
-  "Mandalore the Ultimate": [89],   // Jedi Academy mod
-  "Mara Jade (Emperor's Hand)": [91],   // Jedi Academy mod
-  "Mara Jade Skywalker": [91],   // Jedi Academy mod
+  "Mandalore the Ultimate": [91],   // Jedi Academy mod
+  "Mara Jade (Emperor's Hand)": [93],   // Jedi Academy mod
+  "Mara Jade Skywalker": [93],   // Jedi Academy mod
   "Marrok": [18],   // JKNTS
-  "Maul (Shadow Collective)": [94],   // Jedi Academy mod
-  "Meetra Surik (The Jedi Exile)": [80],   // KOTOR
+  "Maul (Shadow Collective)": [96],   // Jedi Academy mod
+  "Meetra Surik (The Jedi Exile)": [82],   // KOTOR
   "Mother Talzin": [4, 52],   // WNARE / NGHTM
   "Ninth Sister": [4, 53],   // WNARE / GE_NINTHSISTER
   "Nomi Sunrider": [0, 16],   // XDEPA / RP-JEDIMSTRF
@@ -190,31 +199,39 @@ const VOICE_FOR = {
   "Old Ben Kenobi": [55],   // WOBOR
   "Padawan Obi-Wan": [56],   // WOBYN
   "Plo Koon": [57],   // XPLOA
-  "Pre Vizsla": [105],   // Jedi Academy mod
-  "Qu Rahn": [101],   // Jedi Academy mod
+  "Pre Vizsla": [107],   // Jedi Academy mod
+  "Qu Rahn": [103],   // Jedi Academy mod
   "Qui-Gon Jinn": [59],   // WNARN
   "Rahm Kota": [37, 60],   // JMSTJ / KOTA
   "Ren (Original Leader of the Knights)": [18, 61],   // JKNTS / REN
   "Rey": [0, 62],   // XDEPA / REY
   "Sabine Wren": [0, 63],   // XDEPA / RA_SABINE
-  "Satele Shan": [82],   // Jedi Academy mod
-  "Savage Opress": [97],   // Jedi Academy mod
+  "Satele Shan": [84],   // Jedi Academy mod
+  "Savage Opress": [99],   // Jedi Academy mod
   "Second Sister (Trilla Suduri)": [4, 64],   // WNARE / SECNDSISTER
-  "Seventh Sister": [100],   // Jedi Academy mod
-  "Shin Hati": [84],   // Jedi Academy mod
+  "Seventh Sister": [102],   // Jedi Academy mod
+  "Shin Hati": [86],   // Jedi Academy mod
   "Sith Eternal Emperor": [28, 66],   // WEPAE / S-RN-SHEEV
   "Subject 1138 (Starkiller Clone)": [12, 67],   // JKNTJ / RA_GALENMAREK
-  "Taron Malecos": [85],   // Jedi Academy mod
+  "Taron Malecos": [87],   // Jedi Academy mod
   "Tarre Vizsla": [12, 58],   // JKNTJ / MD_HERO
   "Tava Ren": [4, 65],   // WNARE / TF-SITH_KGHTF
   "The Mandalorian (Din Djarin)": [12, 68],   // JKNTJ / S-DINDJARIN
-  "The Stranger (Qimir)": [96],   // Jedi Academy mod
+  "The Stranger (Qimir)": [98],   // Jedi Academy mod
   "Ulic Qel-Droma": [18],   // JKNTS
-  "Visas Marr": [74],   // KOTOR
-  "X1": [102],   // Jedi Academy mod
-  "X2": [103],   // Jedi Academy mod
+  "Visas Marr": [76],   // KOTOR
+  "X1": [104],   // Jedi Academy mod
+  "X2": [105],   // Jedi Academy mod
   "The Daughter": [0, 16],   // XDEPA / RP-JEDIMSTRF
   "The Son": [9],   // JMSTS
+  "General Kenobi": [110],   // Jedi Academy mod
+  "Lord Vader (Knightfall)": [111],   // Jedi Academy mod
+  "Commander Luke Skywalker": [112],   // Jedi Academy mod
+  "Chancellor Palpatine": [113],   // Jedi Academy mod
+  "B1 Battle Droid": [114],   // Jedi Academy mod
+  "Stormtrooper": [116],   // Jedi Academy mod
+  "Rebel Trooper": [70],   // TRECR
+  "Clone Trooper": [115],   // Jedi Academy mod
 
 };
 const MOD_FX = {"saber": [10191, 10192, 10193, 10194, 10195, 10196, 10197, 10198, 10199, 10200, 10201, 10202, 10203, 10204, 10205, 10206, 10207, 10208, 10209, 10210, 10211, 10212, 10213, 10214, 10215, 10216, 10217, 10218, 10219, 10220, 10221, 10222], "kylo": [12658, 12659, 12660, 12661, 12662, 12663, 12664, 12665, 12666, 12667, 12668, 12669, 12670], "whip": [12095, 12096, 12097, 12098, 12099, 12100, 12101, 12102, 12103, 12104], "throw": [11884, 11885], "push": [12648, 12649, 12650]};

@@ -10,6 +10,7 @@ battlefield with Star Wars Galactic Battlegrounds sprites (original game plus th
 - `js/sprite-map.js` says which sprite each character uses. Change a look by swapping the sprite name.
 - `js/slp.js` reads the game's sprite format. `css/stage.css` is the layout.
 - The camera (turning, zooming, sliding from the corners) is at the end of `js/stage.js`. It only changes what that player sees.
+- Troopers are in `TROOPS` in `js/factions.js`. A character with `sp:['Clone Trooper',2]` starts with two of them.
 - `sprites/` holds the six battlefields, each painted from all four corners (`map-<name>.webp`, `-1`, `-2`, `-3`), and the character sprites. Battlefields are random; online, the host can choose.
 - `js/net.js`: online rooms use their own prefix, so they never mix with the original game's rooms.
 - `tools/` is only needed to add more sprites. `mod-sprites.pack` in there (about 147 MB) can be deleted; the extractor makes it again.
@@ -66,6 +67,9 @@ Mod sprites recoloured for Force Battles 2:
 | Tarre Vizsla | Din Djarin |
 | The Daughter | Spectral Guardian |
 | The Stranger (Qimir) | Maw |
+| Commander Luke Skywalker | Kyle Katarn (blaster) |
+| Clone Trooper | Coruscant Guard |
+| Stormtrooper, Rebel Trooper, B1 Battle Droid | the original game's own troopers |
 
 ## Credits
 - KotOR Bastila Shan sprite: mod by Commander Deviss (`KOTORBastila.mpi`)
